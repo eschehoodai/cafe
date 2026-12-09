@@ -81,10 +81,10 @@ export const HERO_DATA = {
     'Im Café Praha glauben wir, dass wahre Lebensfreude durch diese „Extraportionen“ entsteht – die kleinen Genüsse, die selbst graue Tage in strahlende Farben tauchen.',
   atmosphereNote:
     'Bei uns genießen Sie weit mehr als nur ein Getränk oder ein Gebäckstück. Tauchen Sie ein in eine Atmosphäre voller Herzlichkeit und Gemütlichkeit und lassen Sie sich von unseren Köstlichkeiten verführen, die das Leben versüßen.',
-  image: '/images/Header1.png',
+  image: '/images/hero-cafe-praha.webp',
   video: {
     src: '/video/cafe-praha-tour.mp4',
-    poster: '/images/Header1.png',
+    poster: '/images/hero-cafe-praha.webp',
     tourTitle: 'Virtuelle Kaffeehaus-Führung',
     placeholderNotice: 'Führungsvideo im Upload – Platzhalter aktiv',
   },
@@ -339,6 +339,53 @@ export const JOB_DATA = {
   phoneCall: '+4935837964364',
   email: 'kontakt@cafepraha.de',
 };
+
+export interface ExtraServiceItem {
+  id: 'catering' | 'too-good-to-go';
+  badge: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export const EXTRA_SERVICES_DATA: ExtraServiceItem[] = [
+  {
+    id: 'catering',
+    badge: 'Für Firmenfeiern, Familienfeste & Events',
+    title: 'Tschechisches Catering – Feinste Häppchen & Kuchen',
+    description:
+      'Wir machen Ihre Veranstaltung in Zittau und der Region zum genussvollen Erlebnis: mit frisch belegten Chlebíčky-Platten in vielfältigen Varianten sowie handgemachten tschechischen Kuchen und Gebäcken nach persönlicher Beratung.',
+    image: '/images/catering/cafe_praha_kreiert_feinste_haeppchen_fuer_jedes_event.jpg',
+    imageAlt: 'Café Praha Zittau Catering – Frisch belegte Chlebíčky-Platten und tschechische Häppchen für Events',
+    highlights: [
+      'Individuelle Chlebíčky-Platten nach Wunsch zusammengestellt',
+      'Kombination aus herzhaften Häppchen & böhmischen Kuchen',
+      'Persönliche Beratung für Business-Events & Familienfeiern',
+    ],
+    ctaLabel: 'Catering anfragen: 03583 7964364',
+    ctaHref: 'tel:+4935837964364',
+  },
+  {
+    id: 'too-good-to-go',
+    badge: 'Nachhaltiger Genuss • Too Good To Go',
+    title: 'Überraschungstüte – Gutes retten & genießen',
+    description:
+      'Gutes Essen gehört auf den Teller: Über die App „Too Good To Go“ können Sie sich regelmäßig unsere vergünstigte Überraschungstüte reservieren und bequem im Café Praha abholen – eine tagesaktuelle Mischung aus Chlebíčky, Kuchen oder belegten Baguettes.',
+    image: '/images/ueberraschungstuete.png',
+    imageAlt: 'Café Praha Zittau Überraschungstüte über Too Good To Go – nachhaltiger Genuss',
+    highlights: [
+      'Tagesfrische Mischung aus Schnitten, Kuchen & Baguettes',
+      'Vergünstigter Retterpreis direkt über die Too Good To Go App',
+      'Bequeme Abholung vor Ort in der Inneren Weberstraße 3 & 8',
+    ],
+    ctaLabel: 'Per E-Mail nachfragen',
+    ctaHref: 'mailto:kontakt@cafepraha.de?subject=Anfrage%20Too%20Good%20To%20Go%20%2F%20Spezialit%C3%A4ten',
+  },
+];
 
 
 

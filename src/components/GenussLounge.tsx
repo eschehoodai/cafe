@@ -15,7 +15,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { GENUSS_CATEGORIES, CAFE_INFO } from '../data/cafeData';
-import { GenussCategory } from '../types';
+
 
 export const GenussLounge: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -25,7 +25,7 @@ export const GenussLounge: React.FC = () => {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
 
-  const activeCategory: GenussCategory = GENUSS_CATEGORIES[activeIndex];
+
 
   const handleSelectCategory = (index: number) => {
     if (index === activeIndex) return;
@@ -86,7 +86,7 @@ export const GenussLounge: React.FC = () => {
     }
   };
 
-  const displayImageSrc = activeGallerySrc || activeCategory.image;
+
 
   return (
     <section id="genuss" className="genuss-section">
@@ -104,205 +104,216 @@ export const GenussLounge: React.FC = () => {
         </div>
 
         {/* 1. Floating Category Dock */}
-        <nav className="genuss-dock-nav" aria-label="Genussspezialitäten Kategorien">
+        <div className="genuss-dock-nav" role="tablist" aria-label="Genussspezialitäten Kategorien">
           {GENUSS_CATEGORIES.map((cat, idx) => {
             const isActive = idx === activeIndex;
             return (
               <button
                 key={cat.id}
+                type="button"
+                role="tab"
+                id={`genuss-tab-${cat.id}`}
                 onClick={() => handleSelectCategory(idx)}
                 className={`genuss-dock-btn ${isActive ? 'active' : ''}`}
-                aria-pressed={isActive}
+                aria-selected={isActive}
+                aria-controls={`genuss-panel-${cat.id}`}
               >
-                <span className="dock-btn-icon">{renderCategoryIcon(cat.iconName, 16)}</span>
+                <span className="dock-btn-icon" aria-hidden="true">{renderCategoryIcon(cat.iconName, 16)}</span>
                 <span className="dock-btn-label">{cat.label}</span>
-                {isActive && <span className="dock-btn-dot" />}
+                {isActive && <span className="dock-btn-dot" aria-hidden="true" />}
               </button>
             );
           })}
-        </nav>
+        </div>
 
-        {/* 2. Central Cinematic Stage */}
-        <div className="genuss-cinematic-stage">
-          
-          {/* Media Column (Left) */}
-          <div className="stage-media-col">
-            
-            {/* 1. Dedicated Unobstructed Photo Viewport */}
-            <div 
-              className="stage-photo-frame"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div className={`stage-img-wrapper ${isAnimating ? 'fade-out' : 'fade-in'}`}>
-                <img
-                  key={displayImageSrc}
-                  src={displayImageSrc}
-                  alt={activeCategory.galleryImages?.find(g => g.src === displayImageSrc)?.label || activeCategory.title}
-                  className="stage-main-img"
-                  onError={(e) => {
-                    // Fallback for asset paths if needed
-                    const target = e.currentTarget;
-                    if (target.src.includes('/images/index/')) {
-                      target.src = target.src.replace('/images/index/', '/index/');
-                    }
-                  }}
-                />
-              </div>
-            </div>
+        {/* 2. Central Cinematic Stage — alle 6 Kategorien semantisch im DOM für SEO, GEO & Barrierefreiheit */}
+        <div className="genuss-stage-collection">
+          {GENUSS_CATEGORIES.map((cat, idx) => {
+            const isActive = idx === activeIndex;
+            const catDisplayImageSrc = isActive ? (activeGallerySrc || cat.image) : cat.image;
+            const catActiveGalleryLabel =
+              cat.galleryImages?.find((g) => g.src === catDisplayImageSrc)?.label || '';
 
-            {/* Mini Gallery fotoleiste for Categories with multiple photos */}
-            {activeCategory.galleryImages && activeCategory.galleryImages.length > 0 && (
-              <div className="stage-gallery-bar">
-                <div className="gallery-bar-header">
-                  <span className="gallery-bar-label">
-                    {activeCategory.galleryLabel || 'Spezialitäten entdecken:'}
-                  </span>
-                  {displayImageSrc && (
-                    <span className="gallery-active-caption">
-                      {activeCategory.galleryImages.find(g => g.src === displayImageSrc)?.label || ''}
-                    </span>
-                  )}
-                </div>
-                <div className="gallery-thumb-row">
-                  {activeCategory.galleryImages.map((gItem, gIdx) => {
-                    const isSelected = displayImageSrc === gItem.src;
-                    return (
-                      <button
-                        key={gIdx}
-                        onClick={() => setActiveGallerySrc(gItem.src)}
-                        className={`gallery-thumb-btn ${isSelected ? 'active' : ''}`}
-                        title={gItem.label}
-                        aria-label={gItem.label}
-                      >
-                        <img 
-                          src={gItem.src} 
-                          alt={gItem.label} 
-                          onError={(e) => {
-                            const target = e.currentTarget;
-                            if (target.src.includes('/images/index/')) {
-                              target.src = target.src.replace('/images/index/', '/index/');
-                            }
-                          }}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Bottom Tags */}
-            <div className="stage-tags-bottom">
-              {activeCategory.tags.slice(0, 4).map((tag, tIdx) => (
-                <span key={tIdx} className="stage-tag-pill">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Content Column (Right) */}
-          <div className="stage-content-col">
-            <div className={`stage-copy-wrapper ${isAnimating ? 'fade-out' : 'fade-in'}`}>
-              
-              {/* Category Step Indicator */}
-              <div className="stage-eyebrow-row">
-                <span className="stage-eyebrow-text">{activeCategory.eyebrow}</span>
-                <div className="stage-dots-stepper">
-                  {GENUSS_CATEGORIES.map((_, dotIdx) => (
-                    <span 
-                      key={dotIdx} 
-                      className={`step-dot ${dotIdx === activeIndex ? 'active' : ''}`} 
-                      onClick={() => handleSelectCategory(dotIdx)}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Title */}
-              <h3 className="stage-heading">
-                {activeCategory.title}
-              </h3>
-
-              {/* Description */}
-              <p className="stage-description">
-                {activeCategory.desc}
-              </p>
-
-              {/* Signature Quote Callout */}
-              {activeCategory.quote && (
-                <div className="stage-quote-callout">
-                  <div className="quote-callout-text">{activeCategory.quote}</div>
-                </div>
-              )}
-
-              {/* Feature Checklist */}
-              <div className="stage-features-list">
-                {activeCategory.features.map((feat, fIdx) => (
-                  <div key={fIdx} className="stage-feature-item">
-                    <div className="feature-check-icon">
-                      <Check size={13} strokeWidth={3} />
+            return (
+              <article
+                key={cat.id}
+                role="tabpanel"
+                id={`genuss-panel-${cat.id}`}
+                aria-labelledby={`genuss-tab-${cat.id}`}
+                aria-hidden={!isActive}
+                className={`genuss-cinematic-stage genuss-tabpanel ${isActive ? 'is-active' : 'is-inactive'}`}
+              >
+                {/* Media Column (Left) */}
+                <div className="stage-media-col">
+                  <div
+                    className="stage-photo-frame"
+                    onTouchStart={isActive ? handleTouchStart : undefined}
+                    onTouchEnd={isActive ? handleTouchEnd : undefined}
+                  >
+                    <div className={`stage-img-wrapper ${isActive && isAnimating ? 'fade-out' : 'fade-in'}`}>
+                      <img
+                        src={catDisplayImageSrc}
+                        alt={catActiveGalleryLabel || cat.title}
+                        className="stage-main-img"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (target.src.includes('/images/index/')) {
+                            target.src = target.src.replace('/images/index/', '/index/');
+                          }
+                        }}
+                      />
                     </div>
-                    <span>{feat}</span>
                   </div>
-                ))}
-              </div>
 
-              {/* Special Time or Season Notice Badge */}
-              {activeCategory.specialNotice && (
-                <div className={`stage-notice-box ${activeCategory.specialNotice.type === 'alert' ? 'notice-alert' : 'notice-gold'}`}>
-                  {activeCategory.specialNotice.type === 'alert' ? (
-                    <Calendar size={16} className="notice-icon" />
-                  ) : (
-                    <Clock size={16} className="notice-icon" />
+                  {cat.galleryImages && cat.galleryImages.length > 0 && (
+                    <div className="stage-gallery-bar">
+                      <div className="gallery-bar-header">
+                        <span className="gallery-bar-label">
+                          {cat.galleryLabel || 'Spezialitäten entdecken:'}
+                        </span>
+                        {catDisplayImageSrc && (
+                          <span className="gallery-active-caption">{catActiveGalleryLabel}</span>
+                        )}
+                      </div>
+                      <div className="gallery-thumb-row">
+                        {cat.galleryImages.map((gItem, gIdx) => {
+                          const isSelected = catDisplayImageSrc === gItem.src;
+                          return (
+                            <button
+                              key={gIdx}
+                              type="button"
+                              tabIndex={isActive ? 0 : -1}
+                              onClick={() => isActive && setActiveGallerySrc(gItem.src)}
+                              className={`gallery-thumb-btn ${isSelected ? 'active' : ''}`}
+                              title={gItem.label}
+                              aria-label={gItem.label}
+                            >
+                              <img
+                                src={gItem.src}
+                                alt={gItem.label}
+                                loading="lazy"
+                                decoding="async"
+                                onError={(e) => {
+                                  const target = e.currentTarget;
+                                  if (target.src.includes('/images/index/')) {
+                                    target.src = target.src.replace('/images/index/', '/index/');
+                                  }
+                                }}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   )}
-                  <span>{activeCategory.specialNotice.text}</span>
+
+                  <div className="stage-tags-bottom">
+                    {cat.tags.slice(0, 4).map((tag, tIdx) => (
+                      <span key={tIdx} className="stage-tag-pill">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              )}
 
-            </div>
+                {/* Content Column (Right) */}
+                <div className="stage-content-col">
+                  <div className={`stage-copy-wrapper ${isActive && isAnimating ? 'fade-out' : 'fade-in'}`}>
+                    <div className="stage-eyebrow-row">
+                      <span className="stage-eyebrow-text">{cat.eyebrow}</span>
+                      <div className="stage-dots-stepper">
+                        {GENUSS_CATEGORIES.map((_, dotIdx) => (
+                          <span
+                            key={dotIdx}
+                            className={`step-dot ${dotIdx === activeIndex ? 'active' : ''}`}
+                            onClick={() => isActive && handleSelectCategory(dotIdx)}
+                          />
+                        ))}
+                      </div>
+                    </div>
 
-            {/* Bottom Actions Row */}
-            <div className="stage-actions-row">
-              <div className="stage-actions-left">
-                <a 
-                  href={`tel:${CAFE_INFO.contact.phone}`} 
-                  className="btn-primary stage-cta-btn"
-                  title="Tisch telefonisch anfragen"
-                >
-                  <Phone size={15} />
-                  <span>Tisch anfragen: {CAFE_INFO.contact.phoneDisplay}</span>
-                </a>
-              </div>
+                    <h3 className="stage-heading">{cat.title}</h3>
 
-              {/* Stepper Arrow Navigation */}
-              <div className="stage-nav-arrows">
-                <button 
-                  onClick={() => handleStep(-1)} 
-                  className="stage-arrow-btn" 
-                  aria-label="Vorherige Genusskategorie"
-                  title="Vorherige Spezialität"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <span className="stage-counter">
-                  {activeIndex + 1} / {GENUSS_CATEGORIES.length}
-                </span>
-                <button 
-                  onClick={() => handleStep(1)} 
-                  className="stage-arrow-btn" 
-                  aria-label="Nächste Genusskategorie"
-                  title="Nächste Spezialität"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
+                    <p className="stage-description">{cat.desc}</p>
 
-            </div>
+                    {cat.quote && (
+                      <div className="stage-quote-callout">
+                        <div className="quote-callout-text">{cat.quote}</div>
+                      </div>
+                    )}
 
-          </div>
+                    <ul className="stage-features-list">
+                      {cat.features.map((feat, fIdx) => (
+                        <li key={fIdx} className="stage-feature-item">
+                          <div className="feature-check-icon" aria-hidden="true">
+                            <Check size={13} strokeWidth={3} />
+                          </div>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
 
+                    {cat.specialNotice && (
+                      <div
+                        className={`stage-notice-box ${
+                          cat.specialNotice.type === 'alert' ? 'notice-alert' : 'notice-gold'
+                        }`}
+                      >
+                        {cat.specialNotice.type === 'alert' ? (
+                          <Calendar size={16} className="notice-icon" />
+                        ) : (
+                          <Clock size={16} className="notice-icon" />
+                        )}
+                        <span>{cat.specialNotice.text}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="stage-actions-row">
+                    <div className="stage-actions-left">
+                      <a
+                        href={`tel:${CAFE_INFO.contact.phone}`}
+                        tabIndex={isActive ? 0 : -1}
+                        className="btn-primary stage-cta-btn"
+                        title="Tisch telefonisch anfragen"
+                      >
+                        <Phone size={15} />
+                        <span>Tisch anfragen: {CAFE_INFO.contact.phoneDisplay}</span>
+                      </a>
+                    </div>
+
+                    <div className="stage-nav-arrows">
+                      <button
+                        type="button"
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={() => handleStep(-1)}
+                        className="stage-arrow-btn"
+                        aria-label="Vorherige Genusskategorie"
+                        title="Vorherige Spezialität"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <span className="stage-counter">
+                        {activeIndex + 1} / {GENUSS_CATEGORIES.length}
+                      </span>
+                      <button
+                        type="button"
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={() => handleStep(1)}
+                        className="stage-arrow-btn"
+                        aria-label="Nächste Genusskategorie"
+                        title="Nächste Spezialität"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
       </div>

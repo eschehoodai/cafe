@@ -2,63 +2,124 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { GenussLounge } from './components/GenussLounge';
+import { ExtraServicesSection } from './components/ExtraServicesSection';
 import { ReservationSection } from './components/ReservationSection';
-import { JobsPage } from './components/JobsPage';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { LegalModal, LegalTab } from './components/LegalModal';
 import { BackgroundMusic } from './components/BackgroundMusic';
+import { JobsPage } from './components/JobsPage';
+import { LegalPage } from './components/LegalPage';
+import { LegalModal, LegalTab } from './components/LegalModal';
+import { AppRoute, normalizeRoute, ROUTE_META } from './seo/siteConfig';
+import { buildRouteJsonLd } from './seo/schema';
 
-export const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'cafe' | 'jobs'>(() => {
-    return window.location.hash === '#jobs' ? 'jobs' : 'cafe';
-  });
+export interface AppProps {
+  initialPath?: string;
+}
 
+function getInitialRoute(initialPath?: string): AppRoute {
+  if (initialPath) {
+    return normalizeRoute(initialPath);
+  }
+  if (typeof window !== 'undefined') {
+    if (window.location.hash === '#jobs') {
+      return '/jobs';
+    }
+    return normalizeRoute(window.location.pathname);
+  }
+  return '/';
+}
+
+export const App: React.FC<AppProps> = ({ initialPath }) => {
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() => getInitialRoute(initialPath));
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab>('datenschutz');
 
-  // Synchronize view with URL hash (supports browser back/forward and direct links)
+  // Legacy #jobs Hash auf echte URL /jobs heben + Browser-Back/Forward (popstate) synchronisieren
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash === '#jobs') {
-        setCurrentView('jobs');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window === 'undefined') return;
+
+    if (window.location.hash === '#jobs' && normalizeRoute(window.location.pathname) !== '/jobs') {
+      window.history.replaceState({}, '', '/jobs');
+      setCurrentRoute('/jobs');
+    }
+
+    const handlePopState = () => {
+      const nextRoute = normalizeRoute(window.location.pathname);
+      setCurrentRoute(nextRoute);
+      if (nextRoute === '/' && window.location.hash && window.location.hash !== '#cafe') {
+        setTimeout(() => {
+          const el = document.querySelector(window.location.hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
       } else {
-        setCurrentView('cafe');
-        if (hash && hash !== '#cafe') {
-          setTimeout(() => {
-            const el = document.querySelector(hash);
-            if (el) {
-              el.scrollIntoView({ behavior: 'smooth' });
-            }
-          }, 60);
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  const handleNavigate = (view: 'cafe' | 'jobs', anchor?: string) => {
-    setCurrentView(view);
-    if (view === 'jobs') {
-      window.location.hash = '#jobs';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      window.location.hash = anchor || '#cafe';
-      if (anchor && anchor !== '#cafe') {
-        setTimeout(() => {
-          const el = document.querySelector(anchor);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }, 50);
-      } else {
+    const handleHashChange = () => {
+      if (window.location.hash === '#jobs') {
+        window.history.replaceState({}, '', '/jobs');
+        setCurrentRoute('/jobs');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+
+  // Client-seitiges Head-Sync bei SPA-Navigation
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const meta = ROUTE_META[currentRoute];
+    document.title = meta.title;
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
+
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
+
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
+
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', meta.canonical);
+
+    const jsonLdEl = document.getElementById('structured-data-jsonld');
+    if (jsonLdEl) {
+      jsonLdEl.textContent = JSON.stringify(buildRouteJsonLd(currentRoute));
+    }
+  }, [currentRoute]);
+
+  const handleNavigate = (route: AppRoute, anchor?: string) => {
+    setCurrentRoute(route);
+    if (typeof window === 'undefined') return;
+
+    const targetUrl = route === '/' && anchor && anchor !== '#cafe' ? `/${anchor}` : route;
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
+    }
+
+    if (route === '/' && anchor && anchor !== '#cafe') {
+      setTimeout(() => {
+        const el = document.querySelector(anchor);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -69,35 +130,31 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-root">
-      {/* 1. Header & Navigation (mit synchronisiertem View & Audio-Chime) */}
-      <Header currentView={currentView} onNavigate={handleNavigate} />
+      <Header currentRoute={currentRoute} onNavigate={handleNavigate} />
 
       <main>
-        {currentView === 'jobs' ? (
-          /* Rubrik Jobs: Eigene Seite mit minimalistischem Bewerbungsformular */
+        {currentRoute === '/jobs' ? (
           <JobsPage
-            onBack={() => handleNavigate('cafe', '#cafe')}
+            onBack={() => handleNavigate('/', '#cafe')}
             onOpenLegal={handleOpenLegal}
           />
+        ) : currentRoute === '/impressum' ? (
+          <LegalPage tab="impressum" onNavigate={handleNavigate} />
+        ) : currentRoute === '/datenschutz' ? (
+          <LegalPage tab="datenschutz" onNavigate={handleNavigate} />
         ) : (
-          /* Hauptseite Café Praha */
           <>
-            {/* 1. Hero Section mit Video-Background & Platzhalter (Schritt 1) */}
             <Hero />
-
-            {/* 2. Genussspezialitäten Lounge (Konzept 3 - Schritt 2) */}
             <GenussLounge />
-
-            {/* 3. Section: Buchungs- & Reservierungsformular (Schritt 3) */}
+            <ExtraServicesSection />
             <ReservationSection />
+            <FaqSection />
           </>
         )}
       </main>
 
-      {/* 4. Footer & Rechtliches mit Fokus auf Infos & Reservierung */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* Barrierefreies Legal-Modal für Datenschutz aus dem Bewerbungsformular */}
       <LegalModal
         isOpen={legalModalOpen}
         activeTab={legalModalTab}
@@ -105,7 +162,6 @@ export const App: React.FC = () => {
         onSelectTab={(tab) => setLegalModalTab(tab)}
       />
 
-      {/* 5. Kaffeehaus-Hintergrundmusik mit aggressivem Tab-Departure Stop & Autoplay */}
       <BackgroundMusic />
     </div>
   );

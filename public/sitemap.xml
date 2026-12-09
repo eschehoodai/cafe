@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cafepraha.de/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/hero-cafe-praha.webp</image:loc>
+      <image:title>Café Praha Zittau – Traditionelles böhmisches Kaffeehaus</image:title>
+      <image:caption>Gemütliches Kaffeehaus in der Inneren Weberstraße 3 &amp; 8 in Zittau</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/genuss/rosenblueten-latte-macchiato-kaffeespezialitaet-cafe-praha.webp</image:loc>
+      <image:title>Prager Kaffeespezialitäten im Café Praha Zittau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/genuss/chlebicky-baguettes-snackvitrine-theke-cafe-praha.webp</image:loc>
+      <image:title>Original tschechische Chlebíčky im Café Praha Zittau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/genuss/tschechische-kuchenvitrine-vetrnik-torten-cafe-praha.webp</image:loc>
+      <image:title>Böhmische Kuchen, Větrník und Torten im Café Praha Zittau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/genuss/cafe-praha-sandwich-baguette-spiegelei-bacon-nahaufnahme.webp</image:loc>
+      <image:title>Café-Praha-Sandwich und Frühstück in Zittau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/genuss/schleck-das-glueck-eisbecher-sahne-waffeln-cafe-praha.webp</image:loc>
+      <image:title>Handgemachtes Eis und Eisbecher im Café Praha Zittau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/catering/cafe_praha_kreiert_feinste_haeppchen_fuer_jedes_event.jpg</image:loc>
+      <image:title>Tschechisches Catering mit Chlebíčky und Kuchen in Zittau</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cafepraha.de/jobs</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cafepraha.de/images/catering/cafe_praha_wartet_auf_dich.png</image:loc>
+      <image:title>Karriere und Jobs im Café Praha Zittau</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cafepraha.de/impressum</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cafepraha.de/datenschutz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+</urlset>

@@ -13,10 +13,11 @@ import {
   Calendar,
 } from 'lucide-react';
 import { CAFE_INFO, LEGAL_INFO, DIRECTIONS_INFO } from '../data/cafeData';
+import { AppRoute } from '../seo/siteConfig';
 import { LegalModal, LegalTab } from './LegalModal';
 
 export interface FooterProps {
-  onNavigate?: (view: 'cafe' | 'jobs', anchor?: string) => void;
+  onNavigate?: (route: AppRoute, anchor?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
@@ -71,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=Café+Praha+Innere+Weberstraße+3+8+02763+Zittau`;
 
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2026;
 
   return (
     <>
@@ -84,15 +85,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="container">
             <div className="footer-brand-stage-inner">
               <a
-                href="#cafe"
+                href="/"
                 className="footer-brand-header"
                 onClick={(e) => {
                   e.preventDefault();
                   playChime(880);
                   if (onNavigate) {
-                    onNavigate('cafe', '#cafe');
+                    onNavigate('/', '#cafe');
                   } else {
-                    window.location.hash = '#cafe';
+                    window.location.href = '/';
                   }
                 }}
                 title="Café Praha – Startseite"
@@ -184,9 +185,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
                   {/* Schnellsprung zum Online-Formular */}
                   <a
-                    href="#reservierung"
+                    href="/#reservierung"
                     className="footer-action-link"
-                    onClick={() => playChime(900)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      playChime(900);
+                      if (onNavigate) {
+                        onNavigate('/', '#reservierung');
+                      } else {
+                        window.location.href = '/#reservierung';
+                      }
+                    }}
                     title="Zum Online-Reservierungsformular"
                   >
                     <Calendar size={14} className="text-gold" />
@@ -282,23 +291,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               
               {/* Rechtliche Navigationslinks (Zentriert) */}
               <div className="sub-footer-legal-links">
-                <button
-                  type="button"
+                <a
+                  href="/impressum"
                   className="legal-link-btn"
-                  onClick={() => handleOpenLegal('impressum')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    playChime(760);
+                    if (onNavigate) {
+                      onNavigate('/impressum');
+                    } else {
+                      window.location.href = '/impressum';
+                    }
+                  }}
                 >
                   <FileText size={14} />
                   <span>Impressum</span>
-                </button>
+                </a>
 
-                <button
-                  type="button"
+                <a
+                  href="/datenschutz"
                   className="legal-link-btn"
-                  onClick={() => handleOpenLegal('datenschutz')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    playChime(760);
+                    if (onNavigate) {
+                      onNavigate('/datenschutz');
+                    } else {
+                      window.location.href = '/datenschutz';
+                    }
+                  }}
                 >
                   <ShieldCheck size={14} />
                   <span>Datenschutz</span>
-                </button>
+                </a>
 
                 <button
                   type="button"
@@ -309,21 +334,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <span>Reservierungsbedingungen</span>
                 </button>
 
-                <button
-                  type="button"
+                <a
+                  href="/jobs"
                   className="legal-link-btn jobs-highlight-btn"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.preventDefault();
                     playChime(920);
                     if (onNavigate) {
-                      onNavigate('jobs');
+                      onNavigate('/jobs');
                     } else {
-                      window.location.hash = '#jobs';
+                      window.location.href = '/jobs';
                     }
                   }}
                 >
                   <Sparkles size={14} />
                   <span>Jobs &amp; Karriere</span>
-                </button>
+                </a>
               </div>
 
               {/* Copyright & Betreiberangaben (Zentriert) */}

@@ -2,24 +2,29 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Phone, Menu, X, ArrowUpRight, ArrowRight, Coffee, UtensilsCrossed, Briefcase } from 'lucide-react';
 import { CAFE_INFO } from '../data/cafeData';
 
+import { AppRoute } from '../seo/siteConfig';
+
 export interface HeaderProps {
-  currentView?: 'cafe' | 'jobs';
-  onNavigate?: (view: 'cafe' | 'jobs', anchor?: string) => void;
+  currentRoute?: AppRoute;
+  onNavigate?: (route: AppRoute, anchor?: string) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({ currentRoute = '/', onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<string>(currentView === 'jobs' ? 'jobs' : 'cafe');
+  const [activeTab, setActiveTab] = useState<string>(currentRoute === '/jobs' ? 'jobs' : 'cafe');
   const [steamBoost, setSteamBoost] = useState(false);
+  const [isCurrentlyOpen, setIsCurrentlyOpen] = useState(true);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
-  const currentHour = new Date().getHours();
-  const isCurrentlyOpen = currentHour >= 9 && currentHour < 18;
+  useEffect(() => {
+    const hour = new Date().getHours();
+    setIsCurrentlyOpen(hour >= 9 && hour < 18);
+  }, []);
 
   useEffect(() => {
-    setActiveTab(currentView === 'jobs' ? 'jobs' : 'cafe');
-  }, [currentView]);
+    setActiveTab(currentRoute === '/jobs' ? 'jobs' : 'cafe');
+  }, [currentRoute]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,9 +85,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
     playChime(980);
     setActiveTab('cafe');
     if (onNavigate) {
-      onNavigate('cafe', '#cafe');
-    } else {
-      window.location.hash = '#cafe';
+      onNavigate('/', '#cafe');
+    } else if (typeof window !== 'undefined') {
+      window.location.href = '/';
     }
     setTimeout(() => setSteamBoost(false), 2600);
   };
@@ -97,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
 
             {/* 1. MENÜPUNKT GANZ LINKS: Café Praha Button (führt immer zur Startseite) */}
             <a
-              href="#cafe"
+              href="/"
               className="dock-brand-btn"
               onClick={handleSteamClick}
               aria-label="Café Praha Startseite"
@@ -138,16 +143,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
               {/* 2. MENÜPUNKT: Genussspezialitäten */}
               <li className="dock-item" role="none">
                 <a
-                  href="#genuss"
+                  href="/#genuss"
                   className={`dock-link ${activeTab === 'genuss' ? 'active' : ''}`}
                   onClick={(e) => {
                     e.preventDefault();
                     setActiveTab('genuss');
                     playChime(740);
                     if (onNavigate) {
-                      onNavigate('cafe', '#genuss');
+                      onNavigate('/', '#genuss');
                     } else {
-                      window.location.hash = '#genuss';
+                      window.location.href = '/#genuss';
                     }
                   }}
                   role="menuitem"
@@ -160,16 +165,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
               {/* 3. MENÜPUNKT: Jobs */}
               <li className="dock-item" role="none">
                 <a
-                  href="#jobs"
+                  href="/jobs"
                   className={`dock-link ${activeTab === 'jobs' ? 'active' : ''}`}
                   onClick={(e) => {
                     e.preventDefault();
                     setActiveTab('jobs');
                     playChime(960);
                     if (onNavigate) {
-                      onNavigate('jobs');
+                      onNavigate('/jobs');
                     } else {
-                      window.location.hash = '#jobs';
+                      window.location.href = '/jobs';
                     }
                   }}
                   role="menuitem"
@@ -194,16 +199,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
               </a>
 
               <a
-                href="#reservierung"
+                href="/#reservierung"
                 className="dock-cta-btn"
                 title="Tisch im Café Praha online reservieren"
                 onClick={(e) => {
                   e.preventDefault();
                   playChime(1040);
                   if (onNavigate) {
-                    onNavigate('cafe', '#reservierung');
+                    onNavigate('/', '#reservierung');
                   } else {
-                    window.location.hash = '#reservierung';
+                    window.location.href = '/#reservierung';
                   }
                 }}
               >
@@ -245,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
         {/* Drawer Header */}
         <div className="mobile-drawer-header">
           <a
-            href="#cafe"
+            href="/"
             className="dock-brand-btn"
             style={{ padding: '0.4rem 0.8rem' }}
             onClick={(e) => {
@@ -253,9 +258,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
               setMobileMenuOpen(false);
               playChime(880);
               if (onNavigate) {
-                onNavigate('cafe', '#cafe');
+                onNavigate('/', '#cafe');
               } else {
-                window.location.hash = '#cafe';
+                window.location.href = '/';
               }
             }}
           >
@@ -290,16 +295,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
           <nav className="mobile-drawer-links" aria-label="Hauptmenü">
             {/* 1. Startseite */}
             <a
-              href="#cafe"
+              href="/"
               className={`mobile-nav-card mobile-stagger-1 ${activeTab === 'cafe' ? 'active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
                 playChime(660);
                 if (onNavigate) {
-                  onNavigate('cafe', '#cafe');
+                  onNavigate('/', '#cafe');
                 } else {
-                  window.location.hash = '#cafe';
+                  window.location.href = '/';
                 }
               }}
             >
@@ -312,16 +317,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
 
             {/* 2. Genussspezialitäten */}
             <a
-              href="#genuss"
+              href="/#genuss"
               className={`mobile-nav-card mobile-stagger-2 ${activeTab === 'genuss' ? 'active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
                 playChime(740);
                 if (onNavigate) {
-                  onNavigate('cafe', '#genuss');
+                  onNavigate('/', '#genuss');
                 } else {
-                  window.location.hash = '#genuss';
+                  window.location.href = '/#genuss';
                 }
               }}
             >
@@ -334,16 +339,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
 
             {/* 3. Jobs */}
             <a
-              href="#jobs"
+              href="/jobs"
               className={`mobile-nav-card mobile-stagger-3 ${activeTab === 'jobs' ? 'active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
                 playChime(910);
                 if (onNavigate) {
-                  onNavigate('jobs');
+                  onNavigate('/jobs');
                 } else {
-                  window.location.hash = '#jobs';
+                  window.location.href = '/jobs';
                 }
               }}
             >
@@ -384,16 +389,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView = 'cafe', onNavigate
         {/* Sektion 3: Reservierung & Kontakt (Fokus-Aktion) */}
         <div className="mobile-drawer-footer mobile-stagger-5">
           <a
-            href="#reservierung"
+            href="/#reservierung"
             className="mobile-reserve-btn"
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
               playChime(1040);
               if (onNavigate) {
-                onNavigate('cafe', '#reservierung');
+                onNavigate('/', '#reservierung');
               } else {
-                window.location.hash = '#reservierung';
+                window.location.href = '/#reservierung';
               }
             }}
             title="Tisch online reservieren"

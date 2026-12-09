@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="0" y="0" width="64" height="64" rx="13" fill="#17100d" />
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#f4cd9d" stroke-width="2" />
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="none" stroke="#dca062" stroke-opacity="0.7" stroke-width="1" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="27"
+    letter-spacing="-0.5"
+    fill="#f4cd9d"
+  >CP</text>
+</svg>

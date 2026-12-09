@@ -68,20 +68,10 @@ const TIME_SLOTS = [
 const PRESET_GUEST_COUNTS = [1, 2, 3, 4, 5, 6, 8];
 
 export const ReservationSection: React.FC = () => {
-  // Lokales heutiges Datum in YYYY-MM-DD
-  const todayStr = useMemo(() => getLocalDateString(), []);
-  const tomorrowStr = useMemo(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return getLocalDateString(d);
-  }, []);
-
-  // Prüfen, ob heute überhaupt noch buchbare Slots mit 2 Std. Vorlauf existieren.
-  // Wenn nicht (z.B. nach 15:30 Uhr), standardmäßig auf morgen springen.
-  const defaultInitialDate = useMemo(() => {
-    const hasTodaySlots = TIME_SLOTS.some((s) => isSlotAvailable(s.time, todayStr));
-    return hasTodaySlots ? todayStr : tomorrowStr;
-  }, [todayStr, tomorrowStr]);
+  // SSR-sichere Datums- und Zeit-Initialisierung (erst nach Client-Hydration berechnen,
+  // damit Prerender-HTML und erster Client-Render exakt übereinstimmen)
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [todayStr, setTodayStr] = useState<string>('');
 
   // Form states
   const [fullName, setFullName] = useState('');
@@ -89,33 +79,45 @@ export const ReservationSection: React.FC = () => {
   const [guests, setGuests] = useState<number>(2);
   const [customGuests, setCustomGuests] = useState<string>('2');
   const [isCustomGuestsMode, setIsCustomGuestsMode] = useState(false);
-  const [date, setDate] = useState<string>(defaultInitialDate);
-
-  // Verfügbare Slots für das gewählte Datum (dynamisch gefiltert auf mind. 2 Stunden Vorlauf)
-  const availableSlots = useMemo(() => {
-    return TIME_SLOTS.filter((slot) => isSlotAvailable(slot.time, date));
-  }, [date]);
-
-  // Initialzeit: Bevorzugt 14:30 Uhr oder den ersten verfügbaren Slot
-  const [time, setTime] = useState<string>(() => {
-    const currentSlots = TIME_SLOTS.filter((slot) => isSlotAvailable(slot.time, defaultInitialDate));
-    if (currentSlots.length > 0) {
-      const preferred = currentSlots.find((s) => s.time === '14:30');
-      return preferred ? preferred.time : currentSlots[0].time;
-    }
-    return '14:30';
-  });
+  const [date, setDate] = useState<string>('');
+  const [time, setTime] = useState<string>('14:30');
   const [notes, setNotes] = useState('');
+
+  useEffect(() => {
+    const today = getLocalDateString();
+    const tmrw = new Date();
+    tmrw.setDate(tmrw.getDate() + 1);
+    const tomorrow = getLocalDateString(tmrw);
+
+    const hasTodaySlots = TIME_SLOTS.some((s) => isSlotAvailable(s.time, today));
+    const initialDate = hasTodaySlots ? today : tomorrow;
+    const validSlots = TIME_SLOTS.filter((slot) => isSlotAvailable(slot.time, initialDate));
+    const preferred = validSlots.find((s) => s.time === '14:30');
+
+    setTodayStr(today);
+    setDate(initialDate);
+    if (validSlots.length > 0) {
+      setTime(preferred ? preferred.time : validSlots[0].time);
+    }
+    setIsHydrated(true);
+  }, []);
+
+  // Verfügbare Slots für das gewählte Datum (deterministisch auf Server, ab Hydration mit 2h Vorlauf)
+  const availableSlots = useMemo(() => {
+    if (!isHydrated || !date) return TIME_SLOTS;
+    return TIME_SLOTS.filter((slot) => isSlotAvailable(slot.time, date));
+  }, [isHydrated, date]);
 
   // Wenn das Datum wechselt und die zuvor gewählte Uhrzeit nicht mehr verfügbar ist, auf den ersten gültigen Slot setzen
   useEffect(() => {
+    if (!isHydrated) return;
     if (availableSlots.length > 0) {
       const isCurrentSlotValid = availableSlots.some((s) => s.time === time);
       if (!isCurrentSlotValid) {
         setTime(availableSlots[0].time);
       }
     }
-  }, [availableSlots, time]);
+  }, [isHydrated, availableSlots, time]);
 
   // Submission states
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -261,11 +263,17 @@ export const ReservationSection: React.FC = () => {
   };
 
   const handleReset = () => {
-    const todaySlots = TIME_SLOTS.filter((s) => isSlotAvailable(s.time, todayStr));
-    const nextDate = todaySlots.length > 0 ? todayStr : tomorrowStr;
-    const nextSlots = todaySlots.length > 0 ? todaySlots : TIME_SLOTS;
-    const defaultTime = nextSlots.find((s) => s.time === '14:30')?.time || nextSlots[0]?.time || '14:30';
+    const today = getLocalDateString();
+    const tmrw = new Date();
+    tmrw.setDate(tmrw.getDate() + 1);
+    const tomorrow = getLocalDateString(tmrw);
+    const todaySlots = TIME_SLOTS.filter((s) => isSlotAvailable(s.time, today));
+    const nextDate = todaySlots.length > 0 ? today : tomorrow;
+    const validNextSlots = TIME_SLOTS.filter((s) => isSlotAvailable(s.time, nextDate));
+    const defaultTime =
+      validNextSlots.find((s) => s.time === '14:30')?.time || validNextSlots[0]?.time || '14:30';
 
+    setTodayStr(today);
     setFullName('');
     setPhone('');
     setGuests(2);
@@ -383,7 +391,7 @@ export const ReservationSection: React.FC = () => {
                     <input
                       id={dateInputId}
                       type="date"
-                      min={todayStr}
+                      min={todayStr || undefined}
                       className={`compact-input ${errors.date ? 'has-error' : ''}`}
                       value={date}
                       onChange={(e) => {

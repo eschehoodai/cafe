@@ -1,11 +1,49 @@
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/xml .xml
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Kanonische Domain (HTTPS + ohne www) auf Produktivserver erzwingen
+  RewriteCond %{HTTP_HOST} ^(www\.)?cafepraha\.de$ [NC]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.cafepraha\.de$ [NC]
+  RewriteRule ^(.*)$ https://cafepraha.de/$1 [R=301,L]
+
+  # API-Endpunkte nie auf SPA umleiten
+  RewriteRule ^api/ - [L]
+
+  # Prerenderte Verzeichnisse (/jobs, /impressum, /datenschutz) ohne Trailing-Slash-Redirect direkt ausliefern
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # Statische Dateien und Verzeichnisse direkt bedienen
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
   RewriteRule . /index.html [L]
+</IfModule>
+
+# Sicherheits-Header
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Gzip-Komprimierung
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/xhtml+xml application/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
 
 # Browser-Caching für schnelle Performance
@@ -17,6 +55,7 @@
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType audio/mpeg "access plus 1 year"

@@ -8,12 +8,14 @@ export const Hero: React.FC = () => {
       {/* Background Media Container (Cinematic Ambient Animation) */}
       <div className="hero-media-backdrop">
         {/* High-End Ambient Header with slow cinematic ambientZoom animation */}
-        <div
+        <img
+          src={HERO_DATA.image || '/images/hero-cafe-praha.webp'}
+          alt="Café Praha Zittau – Gemütliches böhmisches Kaffeehaus in der Inneren Weberstraße"
           className="hero-ambient-poster"
-          style={{
-            backgroundImage: `url('${HERO_DATA.image || '/images/Header1.png'}')`,
-            opacity: 1,
-          }}
+          width={1920}
+          height={1053}
+          fetchPriority="high"
+          decoding="async"
         />
 
         {/* Sophisticated Dark Coffee Gradient & Mesh Overlays */}

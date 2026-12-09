@@ -1,0 +1,25 @@
+# Café Praha Zittau
+
+> Traditionelles böhmisches Kaffeehaus in der historischen Altstadt von Zittau (Innere Weberstraße 3 & 8, 02763 Zittau) im Dreiländereck Deutschland–Tschechien–Polen. Bekannt für Prager Kaffeespezialitäten, originale tschechische Chlebíčky, böhmische Backkunst & Torten (u. a. Větrník), handgemachtes Eis, tägliches Frühstück, saisonalen tschechischen Mittagstisch, Catering und „Too Good To Go“-Überraschungstüten.
+
+## Kernfakten
+
+- **Name:** Café Praha Zittau
+- **Adresse:** Innere Weberstraße 3 & 8, 02763 Zittau, Sachsen, Deutschland
+- **Öffnungszeiten:** Täglich (Montag–Sonntag) 09:00 – 18:00 Uhr
+- **Frühstückszeiten:** Täglich (Montag–Sonntag) 09:00 – 11:00 Uhr (oder auf Reservierung)
+- **Telefon:** +49 3583 7964364 (03583 7964364)
+- **E-Mail:** kontakt@cafepraha.de
+- **Tischreservierung:** Online für 1 bis max. 15 Personen mit mind. 2 Stunden Vorlaufzeit unter https://cafepraha.de/#reservierung (kurzfristiger oder > 15 Personen telefonisch)
+- **Küche & Angebot:** Tschechische Chlebíčky, böhmische Torten & Backkunst, Prager Kaffeespezialitäten, 10 handgemachte Eissorten, Eierkuchen-Oase (Palatschinken), tschechischer Mittagstisch (ab 01.10.), Event-Catering, Too Good To Go
+
+## Seiten & Inhalte
+
+- [Startseite – Genussangebot, Catering, Reservierung & FAQ](https://cafepraha.de/): Vollständige Übersicht aller Spezialitäten, Online-Tischreservierung und häufige Fragen.
+- [Jobs & Karriere – Service, Barista & Theke](https://cafepraha.de/jobs): Stellenangebot (09:00–18:00 Uhr ohne Nachtschicht, Quereinsteiger willkommen) inkl. 60-Sekunden-Schnellbewerbung.
+- [Impressum](https://cafepraha.de/impressum): Anbieterkennzeichnung (Fashion Queen Zittau HDK UG, Geschäftsführer Lucas Koch).
+- [Datenschutzerklärung](https://cafepraha.de/datenschutz): Informationen zur Datenverarbeitung nach DSGVO.
+
+## Vollständige KI-Dokumentation
+
+- [Ausführliche Wissensbasis (llms-full.txt)](https://cafepraha.de/llms-full.txt): Alle Details zu Spezialitäten, Zutaten, Catering, Too Good To Go, Anfahrt, Reservierungsregeln, FAQ und rechtlichen Angaben in einem Dokument.

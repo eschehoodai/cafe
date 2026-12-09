@@ -138,10 +138,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({ onBack, onOpenLegal }) => {
     <div className="jobs-compact-page" id="jobs-page">
       {/* 1. TOP BAR */}
       <div className="container jobs-top-bar">
-        <button
-          type="button"
+        <a
+          href="/"
           className="jobs-back-btn"
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
             playChime(720);
             onBack();
           }}
@@ -149,7 +150,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({ onBack, onOpenLegal }) => {
         >
           <ArrowLeft size={16} />
           <span>Zurück zur Startseite</span>
-        </button>
+        </a>
 
         <div className="jobs-quick-pill">
           <span className="live-pulse-dot" />
@@ -240,66 +241,6 @@ export const JobsPage: React.FC<JobsPageProps> = ({ onBack, onOpenLegal }) => {
           /* KOMPRIMIERTE SCHNELLBEWERBUNGS-BÜHNE */
           <div className="jobs-compact-layout">
             
-            {/* LINKER KOMPAKTER INFO-BEREICH */}
-            <div className="jobs-compact-sidebar">
-              
-              {/* Authentisches Teamfoto */}
-              <div className="sidebar-image-card">
-                <img
-                  src={JOB_DATA.image}
-                  alt={JOB_DATA.imageAlt}
-                  className="sidebar-team-img"
-                  loading="lazy"
-                />
-                <div className="sidebar-image-overlay">
-                  <span className="sidebar-badge">
-                    <Sparkles size={13} />
-                    <span>Café Praha sucht dich</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Der eine umfassende Bereich */}
-              <div className="sidebar-role-card">
-                <span className="sidebar-kicker">Unser Aufgabenbereich</span>
-                <h3 className="sidebar-role-title">{JOB_DATA.roleTitle}</h3>
-                <p className="sidebar-role-desc">{JOB_DATA.roleScope}</p>
-
-                {/* 3 Key-Facts */}
-                <div className="sidebar-facts-list">
-                  <div className="sidebar-fact-row">
-                    <Clock size={16} className="text-gold" />
-                    <span><strong>Tagsüber geöffnet:</strong> 09:00 – 18:00 Uhr (keine Nachtschichten)</span>
-                  </div>
-                  <div className="sidebar-fact-row">
-                    <Coffee size={16} className="text-gold" />
-                    <span><strong>Genuss inklusive:</strong> Freier Kaffee & Mitarbeiterrabatt</span>
-                  </div>
-                  <div className="sidebar-fact-row">
-                    <Heart size={16} className="text-gold" />
-                    <span><strong>Familiäres Team:</strong> Quereinsteiger herzlich willkommen</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Direkter Kontakt */}
-              <div className="sidebar-direct-contact">
-                <span className="direct-title">Lieber gleich persönlich?</span>
-                <p className="direct-desc">
-                  Komm einfach spontan vorbei oder ruf uns direkt an:
-                </p>
-                <a
-                  href={`tel:${CAFE_INFO.contact.phone}`}
-                  className="direct-phone-btn"
-                  onClick={() => playChime(700)}
-                >
-                  <Phone size={14} className="text-gold" />
-                  <span>{CAFE_INFO.contact.phoneDisplay}</span>
-                </a>
-              </div>
-
-            </div>
-
             {/* RECHTER HAUPTBEREICH: DAS FOKUSSIERTE SCHNELLBEWERBUNGSFORMULAR */}
             <div className="jobs-compact-main">
               <div className="schnell-form-card">
@@ -474,6 +415,65 @@ export const JobsPage: React.FC<JobsPageProps> = ({ onBack, onOpenLegal }) => {
               </div>
             </div>
 
+            {/* LINKER KOMPAKTER INFO-BEREICH */}
+            <div className="jobs-compact-sidebar">
+              
+              {/* Authentisches Teamfoto */}
+              <div className="sidebar-image-card">
+                <img
+                  src={JOB_DATA.image}
+                  alt={JOB_DATA.imageAlt}
+                  className="sidebar-team-img"
+                  loading="lazy"
+                />
+                <div className="sidebar-image-overlay">
+                  <span className="sidebar-badge">
+                    <Sparkles size={13} />
+                    <span>Café Praha sucht dich</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Der eine umfassende Bereich */}
+              <div className="sidebar-role-card">
+                <span className="sidebar-kicker">Unser Aufgabenbereich</span>
+                <h2 className="sidebar-role-title">{JOB_DATA.roleTitle}</h2>
+                <p className="sidebar-role-desc">{JOB_DATA.roleScope}</p>
+
+                {/* 3 Key-Facts */}
+                <div className="sidebar-facts-list">
+                  <div className="sidebar-fact-row">
+                    <Clock size={16} className="text-gold" />
+                    <span><strong>Tagsüber geöffnet:</strong> 09:00 – 18:00 Uhr (keine Nachtschichten)</span>
+                  </div>
+                  <div className="sidebar-fact-row">
+                    <Coffee size={16} className="text-gold" />
+                    <span><strong>Genuss inklusive:</strong> Freier Kaffee & Mitarbeiterrabatt</span>
+                  </div>
+                  <div className="sidebar-fact-row">
+                    <Heart size={16} className="text-gold" />
+                    <span><strong>Familiäres Team:</strong> Quereinsteiger herzlich willkommen</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direkter Kontakt */}
+              <div className="sidebar-direct-contact">
+                <span className="direct-title">Lieber gleich persönlich?</span>
+                <p className="direct-desc">
+                  Komm einfach spontan vorbei oder ruf uns direkt an:
+                </p>
+                <a
+                  href={`tel:${CAFE_INFO.contact.phone}`}
+                  className="direct-phone-btn"
+                  onClick={() => playChime(700)}
+                >
+                  <Phone size={14} className="text-gold" />
+                  <span>{CAFE_INFO.contact.phoneDisplay}</span>
+                </a>
+              </div>
+
+            </div>
           </div>
         )}
       </div>

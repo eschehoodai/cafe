@@ -483,8 +483,9 @@ video {
   left: 0;
   width: 100%;
   height: 100%;
-  background-size: cover;
-  background-position: center center;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
   transform: scale(1.04);
   animation: ambientZoom 24s ease-in-out infinite alternate;
   filter: brightness(0.92) contrast(1.02) saturate(1.06);
@@ -1938,7 +1939,9 @@ video {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  list-style: none;
 }
 
 .stage-feature-item {
@@ -4723,5 +4726,274 @@ video {
 
   .schnell-title {
     font-size: 1.6rem;
+  }
+}
+
+/* ============================================================================
+   SEO / GEO / PRERENDERING ERWEITERUNGEN
+   ============================================================================ */
+
+@media (min-width: 901px) {
+  .jobs-compact-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .jobs-compact-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.genuss-stage-collection {
+  position: relative;
+}
+
+.genuss-tabpanel.is-inactive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+.extra-services-section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: radial-gradient(circle at 20% 20%, rgba(244, 205, 157, 0.06), transparent 55%),
+    var(--color-bg-deep);
+  border-top: 1px solid rgba(244, 205, 157, 0.12);
+}
+
+.extra-services-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+}
+
+.extra-services-header .badge-pill {
+  margin: 0 auto 1rem;
+}
+
+.extra-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.extra-service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.extra-service-card:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-3px);
+}
+
+.extra-service-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-bg-surface);
+}
+
+.extra-service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.extra-service-badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(15, 10, 8, 0.85);
+  border: 1px solid var(--glass-border);
+  color: var(--color-gold-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.extra-service-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.75rem;
+}
+
+.extra-service-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-cream-50);
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+.extra-service-desc {
+  color: var(--color-cream-200);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+}
+
+.extra-service-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.extra-service-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-cream-100);
+}
+
+.extra-service-actions {
+  margin-top: auto;
+}
+
+.extra-service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faq-section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: var(--color-bg-espresso);
+  border-top: 1px solid rgba(244, 205, 157, 0.12);
+}
+
+.faq-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+}
+
+.faq-header .badge-pill {
+  margin: 0 auto 1rem;
+}
+
+.faq-list {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+
+.faq-item[open] {
+  border-color: var(--glass-border-hover);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-cream-50);
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--color-gold-primary);
+  transition: transform var(--transition-fast);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 1.4rem 1.25rem;
+  color: var(--color-cream-200);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.legal-page-section {
+  padding: calc(var(--header-height) + 2.5rem) 0 5rem;
+  min-height: 70vh;
+  background: radial-gradient(circle at 50% 0%, rgba(244, 205, 157, 0.08), transparent 55%),
+    var(--color-bg-deep);
+}
+
+.legal-page-container {
+  max-width: 980px;
+}
+
+.jobs-top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.legal-page-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legal-page-card {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-dramatic);
+}
+
+@media (max-width: 860px) {
+  .extra-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-page-card {
+    padding: 1.5rem 1.25rem;
   }
 }
