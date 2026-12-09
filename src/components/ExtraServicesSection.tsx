@@ -22,11 +22,11 @@ export const ExtraServicesSection: React.FC = () => {
         <div className="extra-services-grid">
           {EXTRA_SERVICES_DATA.map((item) => (
             <article key={item.id} id={item.id === 'too-good-to-go' ? 'ueberraschungstuete' : undefined} className="extra-service-card">
-              <div className="extra-service-media">
+              <div className={`extra-service-media${item.id === 'too-good-to-go' ? ' extra-service-media--logo' : ''}`}>
                 <img
                   src={item.image}
                   alt={item.imageAlt}
-                  className="extra-service-img"
+                  className={`extra-service-img${item.id === 'too-good-to-go' ? ' extra-service-img--logo' : ''}`}
                   loading="lazy"
                   decoding="async"
                 />

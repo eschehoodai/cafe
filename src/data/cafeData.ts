@@ -359,8 +359,8 @@ export const EXTRA_SERVICES_DATA: ExtraServiceItem[] = [
     title: 'Tschechisches Catering – Feinste Häppchen & Kuchen',
     description:
       'Wir machen Ihre Veranstaltung in Zittau und der Region zum genussvollen Erlebnis: mit frisch belegten Chlebíčky-Platten in vielfältigen Varianten sowie handgemachten tschechischen Kuchen und Gebäcken nach persönlicher Beratung.',
-    image: '/images/catering/cafe_praha_kreiert_feinste_haeppchen_fuer_jedes_event.jpg',
-    imageAlt: 'Café Praha Zittau Catering – Frisch belegte Chlebíčky-Platten und tschechische Häppchen für Events',
+    image: '/images/catering/chlebicky-catering-platte-cafe-praha-zittau.webp',
+    imageAlt: 'Café Praha Zittau Catering – Frisch belegte Chlebíčky-Platte mit Lachs, Salami, Käse und Feigen für Events',
     highlights: [
       'Individuelle Chlebíčky-Platten nach Wunsch zusammengestellt',
       'Kombination aus herzhaften Häppchen & böhmischen Kuchen',
@@ -375,8 +375,8 @@ export const EXTRA_SERVICES_DATA: ExtraServiceItem[] = [
     title: 'Überraschungstüte – Gutes retten & genießen',
     description:
       'Gutes Essen gehört auf den Teller: Über die App „Too Good To Go“ können Sie sich regelmäßig unsere vergünstigte Überraschungstüte reservieren und bequem im Café Praha abholen – eine tagesaktuelle Mischung aus Chlebíčky, Kuchen oder belegten Baguettes.',
-    image: '/images/ueberraschungstuete.png',
-    imageAlt: 'Café Praha Zittau Überraschungstüte über Too Good To Go – nachhaltiger Genuss',
+    image: '/images/catering/too-good-to-go-logo-cafe-praha-zittau.webp',
+    imageAlt: 'Too Good To Go Partnerlogo – Überraschungstüte im Café Praha Zittau',
     highlights: [
       'Tagesfrische Mischung aus Schnitten, Kuchen & Baguettes',
       'Vergünstigter Retterpreis direkt über die Too Good To Go App',

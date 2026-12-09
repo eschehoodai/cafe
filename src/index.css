@@ -4816,6 +4816,20 @@ video {
   display: block;
 }
 
+.extra-service-media--logo {
+  background: radial-gradient(circle at 50% 42%, #fdfbf7 0%, #f1e8da 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.extra-service-img--logo {
+  object-fit: contain;
+  padding: 1.75rem 2.5rem 3.5rem;
+  max-width: 100%;
+  max-height: 100%;
+}
+
 .extra-service-badge {
   position: absolute;
   left: 1rem;
